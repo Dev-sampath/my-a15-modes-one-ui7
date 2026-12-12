@@ -1,0 +1,13 @@
+# One feature per line: FEATURE <name> <new-value> [depends]
+#   <name> = an existing <SEC_FLOATING_FEATURE_...> entry in the stock XML
+#   <new-value> = the desired value (usually <![CDATA[...]]>)
+#   [depends] = optional parent module id -> generates an interlock check
+# Lines starting with # are comments. Blank lines are ignored.
+#
+# Usage:
+#   ./generate_modules.py features.tsv \
+#       modules/floating-feature-base/system/etc/floating_feature.xml \
+#       modules
+
+FEATURE	SEC_FLOATING_FEATURE_SETTINGS_ACTIVATE_HIGH_PERFORMANCE_MODE	<![CDATA[TRUE]]>
+FEATURE	SEC_FLOATING_FEATURE_SAIV_AUDIO_SUPPORT	<![CDATA[TRUE]]>	settings-activate-high-performance-mode

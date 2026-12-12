@@ -1,0 +1,7 @@
+id=floating-feature-base
+name=Floating Feature Base
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=Skeleton for overriding Samsung floating_feature.xml (feature flags) without touching /system. Copy me to start a per-feature override.
+minMagisk=24000

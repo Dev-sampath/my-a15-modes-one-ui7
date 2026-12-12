@@ -70,6 +70,29 @@ Each module produces `dist/<module_id>.zip`. To build a single module:
 
 - **No apps yet.** These modules only toggle built-in feature flags. Do not expect full app UIs until the app-stage modules arrive.
 - **Feature discovery:** the `system/etc/featureset/` and device `build.prop` paths are where One UI 7 flags live on A15 firmware. Enable a flag, test on-device, then commit the module.
+
+### Working with floating_feature.xml flags
+
+Samsung One UI keeps most feature switches in `/system/etc/floating_feature.xml` as
+`<SEC_FLOATING_FEATURE_...>` entries. This project overrides them systemless via Magisk.
+
+The full stock copy is `modules/floating-feature-base/system/etc/floating_feature.xml`
+(paste the real stock file from firmware/archive over the placeholder, keeping all entries).
+
+To generate one module **per feature** (with optional interlock `depends`), edit
+`features.tsv` (see `features.example.tsv`) then run:
+
+```sh
+./generate_modules.py features.tsv
+```
+
+This writes a module under `modules/<feature-id>/` for each line, flipping that single
+entry to the value you chose. If a line has a `depends` column, the generated module
+aborts install when the parent module is missing (interlock). Build all modules with:
+
+```sh
+./build_modules.sh
+```
 - Keep modules **one feature each**. If two features must ship together, declare the dependency so Magisk handles the interlock automatically.
 
 ## License

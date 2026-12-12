@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    STOCK Samsung floating_feature.xml for the Galaxy A15 (One UI 7).
+
+    FROM YOUR ARCHIVE: replace this file with your real, full stock copy from
+    A:/0/SAMSUNG/ALEX so it contains ALL <SEC_FLOATING_FEATURE_...> entries.
+    The generator flips entries in THIS file to produce per-feature modules.
+
+    Placeholder below only demonstrates the format.
+-->
+<SEC_FLOATING_FEATURE_SET>
+    <SEC_FLOATING_FEATURE_COMMON_CONFIG_VERSION><![CDATA[0.0.0.0]]></SEC_FLOATING_FEATURE_COMMON_CONFIG_VERSION>
+    <SEC_FLOATING_FEATURE_SETTINGS_ACTIVATE_HIGH_PERFORMANCE_MODE><![CDATA[FALSE]]></SEC_FLOATING_FEATURE_SETTINGS_ACTIVATE_HIGH_PERFORMANCE_MODE>
+    <SEC_FLOATING_FEATURE_SAIV_AUDIO_SUPPORT><![CDATA[FALSE]]></SEC_FLOATING_FEATURE_SAIV_AUDIO_SUPPORT>
+</SEC_FLOATING_FEATURE_SET>
