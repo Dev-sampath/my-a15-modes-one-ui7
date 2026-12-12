@@ -1,0 +1,20 @@
+folder,filename,size_bytes,package_name,version_name,version_code
+A:\0\SAMSUNG\ALEX\AISlop\product\priv-app\AICore,AICore.apk,21019,com.google.android.apps.aicore,n/a,n/a
+A:\0\SAMSUNG\ALEX\AISlop\system\app\setedit,setedit.apk,96179,com.android.vending.splits,2023.11.16,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\product\overlay,framework-res__auto_generated_rro_product.apk,16938,n/a,1.0,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\app\BixbyWakeup,BixbyWakeup.apk,48008717,com.samsung.android.bixby.wakeup,2.3.59.0,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\app\SmartCapture,SmartCapture.apk,80737788,com.sec.android.app.multiwindow,1.0.8,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\app\VisualCloudCore,VisualCloudCore.apk,2200997,libmidas_core.camera.samsung.so,1.0.10.2,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\AppLock,AppLock.apk,1075631,com.samsung.android.applock,3.0.0,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\BixbyInterpreter,BixbyInterpreter.apk,18065649,com.android.settings.category,1.0.17.78,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\Bixby,Bixby.apk,67515673,com.samsung.android.sdk.smp.sdkv,2.0.0,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\Firewall,Firewall.apk,18930863,com.sec.android.app.samsungapps,14.0.00.13,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\PetService,PetService.apk,12096134,com.samsung.petservice,2.3.03,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\PhotoEditor_AIFull,PhotoEditor_AIFull.apk,72888926,com.android.settings.category,3.4.26.18,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\PhotoEditor_Mid,PhotoEditor_Mid.apk,0,error:File is not a zip file,n/a,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\PhotoRemasterService,PhotoRemasterService.apk,79834073,android.uid.system,6.1.00.41,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\SmartManager_v5,SmartManager_v5.apk,34942014,com.samsung.android.lool.routine,15.1.03.13,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\SmartManager_v6_DeviceSecurity,SmartManager_v6_DeviceSecurity.apk,4234223,android.uid.smds,8.0.01,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\SpriteWallpaper,SpriteWallpaper.apk,3755769,android.software.live_wallpaper,2.3.48.0,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\TencentWifiSecurity,TencentWifiSecurity.apk,3835371,android.uid.tencent_wifisecurity,1.5.06.14,n/a
+A:\0\SAMSUNG\ALEX\X\M23-Hidden_Mods_A14_1_FULL\system\priv-app\WallpaperMagician-Stub,WallpaperMagician-Stub.apk,51342,n/a,1.0.0,n/a
