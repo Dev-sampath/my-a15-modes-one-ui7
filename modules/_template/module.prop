@@ -1,0 +1,29 @@
+# Magisk module template
+# Copy this directory to create a new one-feature module:
+#   cp -r modules/_template modules/<your_module_id>
+# Then edit module.prop (make id unique) and add your feature config.
+
+# Unique, stable id for the module.
+id=module_id
+
+# Human-readable name shown in Magisk.
+name=Untitled Module
+
+# Version shown in Magisk.
+version=v1.0
+versionCode=1
+
+# Author of the module.
+author=my-a15-modes
+
+# Shown in the module details page.
+description=Enable a single One UI 7 feature on the Galaxy A15.
+
+# Optional: path to any required feature module id (creates an interlock).
+# depends=a-service-this-needs
+
+# Optional: minimum Magisk version required to install.
+# minMagisk=24000
+
+# Optional: Android level requirement.
+# minAndroid=15
