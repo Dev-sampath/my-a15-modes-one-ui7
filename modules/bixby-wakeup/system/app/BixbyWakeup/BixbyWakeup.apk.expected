@@ -1,0 +1,2 @@
+Place the base BixbyWakeup.apk at system/app/BixbyWakeup/BixbyWakeup.apk
+(Magisk overlays it at boot).

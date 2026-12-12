@@ -1,0 +1,33 @@
+# Per-feature module spec for the A15 One UI 7 export.
+# Based on working-notes APK<->flag pairings from the ALEX export.
+#
+# Columns (tab-separated):
+#   FEATURE <floating-feature-name> <new-value> [depends] [apk-dest] [perms-file]
+#
+# Interlock rules (from user): coupled features either interlock (depends) or
+# merge into one module. Here, a feature that needs a separate base APK ships
+# that APK placement; sibling flags that share the same APK depend on it. The
+# module id of a row = slugify(<floating-feature-name>) — use those as `depends`.
+
+# ---- GENAI photo editing (one APK-placement module per base app) ----
+# SmartCapture base: object eraser + style transfer depend on it
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_OBJECT_ERASER	<![CDATA[TRUE]]>		system/priv-app/SmartCapture/SmartCapture.apk
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_STYLE_TRANSFER	<![CDATA[TRUE]]>	genai-support-object-eraser
+# PhotoEditor base: clipper + refinements depend on it
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_IMAGE_CLIPPER	<![CDATA[TRUE]]>		system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_REFLECTION_ERASER	<![CDATA[TRUE]]>	genai-support-image-clipper
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_SHADOW_ERASER	<![CDATA[TRUE]]>	genai-support-image-clipper
+# PhotoRemaster base: spot fixer + smart lasso depend on it
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_SPOT_FIXER	<![CDATA[TRUE]]>		system/priv-app/PhotoRemasterService/PhotoRemasterService.apk
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_SMART_LASSO	<![CDATA[TRUE]]>	genai-support-spot-fixer
+
+# ---- Offline language model (AISlop AICore) ----
+FEATURE	SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL	<![CDATA[TRUE]]>		system/priv-app/AICore/AICore.apk
+
+# ---- Bixby (privapp perms + optics bind live with the wakeup base APK) ----
+FEATURE	SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE	<![CDATA[TRUE]]>		system/app/BixbyWakeup/BixbyWakeup.apk
+FEATURE	SEC_FLOATING_FEATURE_BIXBY_CONFIG_CUSTOM_FIRMWARE	<![CDATA[1]]>	bixby-support-long-key-service		privapp-permissions-com.samsung.android.bixby.agent.xml
+
+# ---- Device / system extras (no APK; flag-only, from worked copy) ----
+FEATURE	SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_CAPTURED_BLUR	<![CDATA[TRUE]]>
+FEATURE	SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SMOOTH_SCROLL	<![CDATA[TRUE]]>

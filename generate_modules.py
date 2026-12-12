@@ -8,16 +8,24 @@ value and ships a minimal XML. Coupled features declare `depends` so Magisk
 interlocks them.
 
 Feature list format (TSV, one per line):
-    FEATURE   <feature-name>   <new-value>   [depends]
+    FEATURE  <feature-name>  <new-value>  [depends]  [apk-dest]  [perms-file]
 
-    FEATURE   SEC_FLOATING_FEATURE_BIXBY_SETUP   <![CDATA[TRUE]]>
-    FEATURE   SEC_FLOATING_FEATURE_SIDEBAR_GESTURE  <![CDATA[TRUE]]>  sec-sidebar-service
+Columns (tab-separated):
+    <feature-name>  an existing <SEC_FLOATING_FEATURE_...> entry (or a name to add)
+    <new-value>     desired value, e.g. <![CDATA[TRUE]]>
+    [depends]       optional parent module id -> interlock (abort if parent missing)
+    [apk-dest]      optional system path the base APK must be placed at,
+                    e.g. system/priv-app/AppLock/AppLock.apk
+                    Writes an .apk.expected marker at that path (no binary shipped).
+    [perms-file]    optional path to a privapp-permissions .xml under imports/perms/
+                    to copy into the module at system/etc/permissions/
 
 The generator:
   1. Reads the stock XML to confirm each FEATURE entry exists.
   2. Emits modules/<id>/ per feature with the entry overridden to new-value.
   3. If `depends` is set, writes DEPENDS into module.prop so the installer
      aborts unless the parent module is installed (interlock).
+  4. Optionally writes the expected base-APK marker and copies a permissions XML.
 
 Usage:
     ./generate_modules.py features.tsv                 # uses modules/floating-feature-base/system/etc/floating_feature.xml as stock
@@ -25,7 +33,6 @@ Usage:
     ./generate_modules.py features.tsv stock.xml outdir
 """
 import os
-import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -54,7 +61,7 @@ def module_prop(mid: str, name: str, version_code: int, depends: str) -> str:
             f"{dep_line}")
 
 def make_module(mid: str, name: str, new_value: str, depends: str,
-                stock: str, outdir: str) -> str:
+                apk_dest: str, perms_file: str, root: str, outdir: str) -> str:
     base = os.path.join(outdir, mid)
     os.makedirs(os.path.join(base, "system", "etc"), exist_ok=True)
     # The module ships only the entry being overridden, wrapped in the set tag.
@@ -65,6 +72,25 @@ def make_module(mid: str, name: str, new_value: str, depends: str,
            f'</SEC_FLOATING_FEATURE_SET>\n')
     open(os.path.join(base, "system", "etc", "floating_feature.xml"),
          "w", encoding="utf-8").write(xml)
+
+    # Base APK marker: document the expected system path (no binary shipped).
+    if apk_dest:
+        apk_path = os.path.normpath(apk_dest)
+        dest = os.path.join(base, apk_path)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest + ".expected", "w", encoding="utf-8").write(
+            f"Place the base APK at system/{apk_path} (Magisk overlays it).\n")
+
+    # privapp-permissions XML (copied verbatim into system/etc/permissions/).
+    if perms_file:
+        src = os.path.join(root, "imports", "perms", perms_file)
+        if not os.path.isfile(src):
+            sys.exit(f"[error] permissions file not found: {src}")
+        perms_dest = os.path.join(base, "system", "etc", "permissions", perms_file)
+        os.makedirs(os.path.dirname(perms_dest), exist_ok=True)
+        open(perms_dest, "w", encoding="utf-8").write(
+            open(src, encoding="utf-8").read())
+
     open(os.path.join(base, "module.prop"), "w",
          encoding="utf-8").write(module_prop(mid, name, 1, depends))
     if depends:
@@ -96,11 +122,21 @@ def main() -> None:
         name = parts[1]
         new_value = parts[2]
         depends = parts[3] if len(parts) > 3 else ""
+        apk_dest = parts[4] if len(parts) > 4 else ""
+        perms_file = parts[5] if len(parts) > 5 else ""
         verify_feature(stock, name)
         mid = slugify(name)
-        out = make_module(mid, name, new_value, depends, stock, outdir)
-        dep = f" (interlocked with {depends})" if depends else ""
-        print(f"[ok] {name} -> {mid}{dep}")
+        out = make_module(mid, name, new_value, depends, apk_dest, perms_file,
+                          ROOT, outdir)
+        extra = []
+        if depends:
+            extra.append(f"interlocked with {depends}")
+        if apk_dest:
+            extra.append(f"apk@{apk_dest}")
+        if perms_file:
+            extra.append(f"perms:{perms_file}")
+        suffix = f" ({', '.join(extra)})" if extra else ""
+        print(f"[ok] {name} -> {mid}{suffix}")
 
 if __name__ == "__main__":
     main()

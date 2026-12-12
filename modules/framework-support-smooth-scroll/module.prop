@@ -1,0 +1,7 @@
+id=framework-support-smooth-scroll
+name=SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SMOOTH_SCROLL
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SMOOTH_SCROLL (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000

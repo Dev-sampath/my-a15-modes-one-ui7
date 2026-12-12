@@ -1,0 +1,7 @@
+id=system-prop-fixes
+name=System Prop Fixes (Smart View / S-Health / Bixby / ASKS)
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=Applies the m23 service-repair properties: Smart View HDCP, S-Health TIMA, Bixby model spoof (SM-S921B), and disables ASKS. For Galaxy A15 One UI 7.
+minMagisk=24000

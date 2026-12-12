@@ -1,0 +1,7 @@
+id=graphics-support-captured-blur
+name=SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_CAPTURED_BLUR
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_CAPTURED_BLUR (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000

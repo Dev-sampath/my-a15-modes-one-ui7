@@ -1,0 +1,17 @@
+# System service repairs (from m23 working module)
+# Applied at post-fs-data boot.
+
+# Repairs Smart View screen mirroring (disables HDCP).
+wlan.wfd.hdcp=disable
+
+# Repairs S-Health app.
+ro.config.tima=0
+
+# Bixby model spoof: reports an S24 so Bixby service accepts features.
+ro.product.model=SM-S921B
+ro.product.system.model=SM-S921B
+ro.product.vendor.model=SM-S921B
+ro.product.odm.model=SM-S921B
+
+# Disable ASKS (Samsung's auto-signed-kernel verification nag).
+ro.build.official.release=false

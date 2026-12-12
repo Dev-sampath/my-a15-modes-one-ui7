@@ -1,0 +1,8 @@
+id=bixby-config-custom-firmware
+name=SEC_FLOATING_FEATURE_BIXBY_CONFIG_CUSTOM_FIRMWARE
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_BIXBY_CONFIG_CUSTOM_FIRMWARE (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000
+depends=bixby-support-long-key-service

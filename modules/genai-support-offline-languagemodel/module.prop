@@ -1,0 +1,7 @@
+id=genai-support-offline-languagemodel
+name=SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000

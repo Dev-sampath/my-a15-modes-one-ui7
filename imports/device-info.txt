@@ -1,0 +1,11 @@
+Model: SM-A155F
+Device: a15
+Product name: a15nsxx
+Board: mt6789 (MediaTek)
+Android: 15 (SDK 35), codename REL
+One UI: 7 (ro.build.version.oneui=70000)
+Security patch: 2025-07-01
+First API level: 34
+Build: AP3A.240905.015.A2, PDA A155FXXS7CYG1, build date 2025-07-24
+Fingerprint: samsung/a15nsxx/a15:15/AP3A.240905.015.A2/A155FXXS7CYG1:user/release-keys
+Vendor mismatch: vendor build.prop reports release=12/SDK 31 (older base)

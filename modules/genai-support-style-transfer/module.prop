@@ -1,0 +1,8 @@
+id=genai-support-style-transfer
+name=SEC_FLOATING_FEATURE_GENAI_SUPPORT_STYLE_TRANSFER
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_GENAI_SUPPORT_STYLE_TRANSFER (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000
+depends=genai-support-object-eraser

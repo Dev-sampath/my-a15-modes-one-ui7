@@ -1,0 +1,7 @@
+id=bixby-support-long-key-service
+name=SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000

@@ -1,0 +1,8 @@
+id=genai-support-shadow-eraser
+name=SEC_FLOATING_FEATURE_GENAI_SUPPORT_SHADOW_ERASER
+version=v1.0
+versionCode=1
+author=my-a15-modes
+description=SEC_FLOATING_FEATURE_GENAI_SUPPORT_SHADOW_ERASER (One UI 7 feature flag override for Galaxy A15)
+minMagisk=24000
+depends=genai-support-image-clipper
