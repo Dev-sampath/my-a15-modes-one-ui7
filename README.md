@@ -1,135 +1,171 @@
 # my-a15-modes-one-ui7
 
-Magisk modules that enable and enhance **One UI 7** features and services on the **Samsung Galaxy A15** (SM-A155F / SM-A155 variants).
+Magisk modules that **enable and enhance One UI 7 features** on the **Samsung Galaxy A15** (SM-A155F / SM-A155 variants).
 
-> ⚠️ Work in progress. No complete apps are shipped yet — only feature/service *enablement* flags (boot properties, feature configs, sysconfig) as modular Magisk modules.
+> ⚠️ **Archived reference project.** No complete apps are shipped here — only feature/service *enablement* files (boot properties, `floating_feature.xml` flags, permissions, base-APK placements) delivered as small, modular Magisk modules.
 
 ---
 
+## Table of contents
+
+- [What this is](#what-this-is)
+- [Target device](#target-device)
+- [Repository layout](#repository-layout)
+- [Feature modules](#feature-modules)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Building](#building)
+- [Adding a new feature](#adding-a-new-feature)
+- [Known limitations](#known-limitations)
+- [License](#license)
+
 ## What this is
 
-Instead of shipping one huge app, this project delivers **small, focused Magisk modules**. Each module enables or improves one specific feature/service of One UI 7 on the A15. Related modules can be **interlocked** (declared dependencies) or combined into a single module when they are tightly coupled.
+Instead of one huge module, this project delivers **small, focused Magisk modules**. Each module enables one specific One UI 7 feature/service on the A15. Related modules are **interlocked** (they declare a `depends`), so Magisk installs them in the right order or aborts cleanly.
 
-The goal is to get stock One UI 7 features running first (via flags and configs), then — only after every module works — build the complete standalone apps that the modules later rely on.
+The approach: get a stock One UI 7 feature running via **flags and configs first**, and only then add the base APK a service needs. That APK is placed (not bundled) so the module stays tiny and reversible.
 
-## Module layout
+Interlock rule: features that must ship together either declare `depends` on each other, or are merged into one module.
 
-Every module lives in `modules/<module_id>/` and is built into a flashable `.zip`.
+## Target device
 
-A module is a standard Magisk module and contains at minimum:
+| Property           | Value                                                       |
+|--------------------|-------------------------------------------------------------|
+| Model              | SM-A155F (a15)                                              |
+| Android            | 15 (SDK 35)                                                 |
+| One UI             | 7 (`ro.build.version.oneui=70000`)                          |
+| Build              | A155FXXS7CYG1 (2025-07-24)                                  |
+| Platform           | MediaTek MT6789 (arm64-v8a)                                  |
+| Fingerprint        | `samsung/a15nsxx/a15:15/AP3A.240905.015.A2/A155FXXS7CYG1:user/release-keys` |
+
+This work was reconstructed from an archived A15 firmware/feature archive
+(the blueprints — `floating_feature.xml` variants, APK manifests, prop fixes —
+are kept under [`imports/`](imports/)).
+
+## Repository layout
 
 ```
-modules/<module_id>/
-├── module.prop          # Magisk module metadata
-├── customize.sh         # (optional) pre-install logic
-├── system/
-│   ├── build.prop       # runtime property flags (or via system.prop)
-│   └── etc/…            # feature configs / sysconfig / permissions
-└── post-fs-data.sh      # (optional) property injection
+├── README.md                 # this file
+├── LICENSE                   # CC0 1.0
+├── build_modules.sh          # packages modules/<id> -> dist/<id>.zip
+├── generate_modules.py       # features.tsv -> one module per feature
+├── features.tsv              # the active per-feature spec (edit this)
+├── features.example.tsv      # format example
+├── AGENT_PROMPT.md           # how the archive export was collected
+├── imports/                  # raw/verbatim reference material from the archive
+└── modules/                  # one folder per Magisk module
+    └── <module_id>/
+        ├── module.prop       # Magisk metadata
+        ├── customize.sh      # optional install-time logic (e.g. interlock)
+        ├── system.prop       # optional boot property flags
+        ├── post-fs-data.sh   # optional post-fs hooks (e.g. mounts)
+        └── system/           # overlaid under /system
 ```
 
 ## Feature modules
 
-Modules are **one feature each**; interlocked features declare the parent they
-depend on, so Magisk installs them in the right order (or aborts cleanly).
+Modules are **one feature each**; interlocked features declare their parent.
 
 ### Hand-built service modules
 
-| Module               | Carries                                                                  |
-|----------------------|--------------------------------------------------------------------------|
-| `system-prop-fixes`  | Boot properties that repair services (see `imports/m23-system.prop`): Smart View HDCP, S-Health TIMA, Bixby model spoof `SM-S921B`, ASKS disable |
-| `bixby-wakeup`       | `post-fs-data.sh` optics mount + expected `BixbyWakeup.apk` base          |
-| `floating-feature-base` | Reference stock `floating_feature.xml` (also the generator's master)    |
-| `_template`          | Copy-me starter for new modules                                          |
+| Module                | Carries |
+|-----------------------|---------|
+| `system-prop-fixes`   | Boot property repairs: Smart View HDCP (`wlan.wfd.hdcp`), S-Health TIMA (`ro.config.tima`), Bixby model spoof `SM-S921B`, disables ASKS (`ro.build.official.release=false`) |
+| `bixby-wakeup`        | `post-fs-data.sh` optics mount + expected `BixbyWakeup.apk` base |
+| `floating-feature-base` | Reference `floating_feature.xml` — also the generator's master stock file |
+| `_template`           | Copy-me starter for new modules |
 
 ### Generated GENAI / Bixby / system flag modules (from `features.tsv`)
 
-Each is generated by `generate_modules.py`; `Depends on` = interlock module.
+| Module (id)                            | Flag (GENAI / BIXBY / …)         | Base APK expected       | Depends on |
+|----------------------------------------|----------------------------------|-------------------------|------------|
+| `genai-support-object-eraser`          | GENAI `OBJECT_ERASER`            | `priv-app/SmartCapture` | —          |
+| `genai-support-style-transfer`         | GENAI `STYLE_TRANSFER`           | —                       | `genai-support-object-eraser` |
+| `genai-support-image-clipper`          | GENAI `IMAGE_CLIPPER`            | `priv-app/PhotoEditor_AIFull` | —    |
+| `genai-support-reflection-eraser`      | GENAI `REFLECTION_ERASER`        | —                       | `genai-support-image-clipper` |
+| `genai-support-shadow-eraser`          | GENAI `SHADOW_ERASER`            | —                       | `genai-support-image-clipper` |
+| `genai-support-spot-fixer`             | GENAI `SPOT_FIXER`               | `priv-app/PhotoRemasterService` | — |
+| `genai-support-smart-lasso`            | GENAI `SMART_LASSO`              | —                       | `genai-support-spot-fixer` |
+| `genai-support-offline-languagemodel`  | GENAI `OFFLINE_LANGUAGEMODEL`    | `priv-app/AICore`       | —          |
+| `bixby-support-long-key-service`       | BIXBY `LONG_KEY_SERVICE`         | `app/BixbyWakeup`       | —          |
+| `bixby-config-custom-firmware`         | BIXBY `CONFIG_CUSTOM_FIRMWARE`   | —                       | `bixby-support-long-key-service` |
+| `graphics-support-captured-blur`       | GRAPHICS `CAPTURED_BLUR`         | —                       | —          |
+| `framework-support-smooth-scroll`      | FRAMEWORK `SMOOTH_SCROLL`        | —                       | —          |
 
-| Module (id)                        | Flag                                   | Base APK expected            | Depends on |
-|------------------------------------|-----------------------------------------|------------------------------|------------|
-| `genai-support-object-eraser`      | GENAI OBJECT_ERASER                    | `priv-app/SmartCapture`      | —          |
-| `genai-support-style-transfer`     | GENAI STYLE_TRANSFER                   | —                            | `genai-support-object-eraser` |
-| `genai-support-image-clipper`      | GENAI IMAGE_CLIPPER                    | `priv-app/PhotoEditor_AIFull`| —          |
-| `genai-support-reflection-eraser`  | GENAI REFLECTION_ERASER                | —                            | `genai-support-image-clipper` |
-| `genai-support-shadow-eraser`      | GENAI SHADOW_ERASER                    | —                            | `genai-support-image-clipper` |
-| `genai-support-spot-fixer`         | GENAI SPOT_FIXER                       | `priv-app/PhotoRemasterService` | —       |
-| `genai-support-smart-lasso`        | GENAI SMART_LASSO                      | —                            | `genai-support-spot-fixer` |
-| `genai-support-offline-languagemodel`| GENAI OFFLINE_LANGUAGEMODEL          | `priv-app/AICore`            | —          |
-| `bixby-support-long-key-service`   | BIXBY LONG_KEY_SERVICE                 | `app/BixbyWakeup`            | —          |
-| `bixby-config-custom-firmware`     | BIXBY CONFIG_CUSTOM_FIRMWARE           | —                            | `bixby-support-long-key-service` |
-| `graphics-support-captured-blur`   | GRAPHICS CAPTURED_BLUR                 | —                            | —          |
-| `framework-support-smooth-scroll`  | FRAMEWORK SMOOTH_SCROLL                | —                            | —          |
-
-> **Why "expected" APKs aren't shipped:** the archive's base APKs can't be bundled
-> (sizes, licensing, and they may not be One UI 7-matched). Each module drops an
-> `.apk.expected` marker at the system path where you place the real APK; Magisk
-> overlays it at boot. Drop the matching APK there to activate the service.
->
-> **Caveats from the export:** `package_name` scans are unverified (no `aapt`);
-> `PhotoEditor_Mid.apk` is 0 bytes/corrupt; the source module targeted One UI 6.1
-> (M23) — flags like `DYN_RESOLUTION_CONTROL=WQHD` may be invalid on the A15 panel,
-> which is exactly why each module is independent and reversible.
+> **Why APKs aren't bundled:** the archive's base APKs are large, licensing-bound,
+> and may not be One UI 7-matched, so they aren't shipped inside modules. Instead,
+> each module drops an `.apk.expected` marker at the system path where you place the
+> real APK; Magisk overlays it at boot. Drop the matching APK there to activate the service.
 
 ## Requirements
 
-- **Magisk** 24.0+ (recommend latest stable)
+- **Magisk** 24.0+ (latest stable recommended)
 - **Samsung Galaxy A15**, Android 15 / One UI 7 firmware
 
 ## Installation
 
 1. Build the module zip(s) — see [Building](#building).
-2. Copy the `.zip` to the device.
-3. Open the **Magisk app → Modules → Install from storage**, pick the zip.
-4. Reboot. Confirm the module is active in Magisk.
+2. Copy the `.zip`(s) to the device.
+3. In the **Magisk app → Modules → Install from storage**, pick each zip.
+4. Reboot.
 
-Removal: just disable/remove the module in Magisk and reboot.
+Removal: disable/remove the module in Magisk and reboot.
+
+Interlocked modules install in order automatically; if a parent is missing, the
+child's `customize.sh` aborts with a clear message.
 
 ## Building
 
-Run the build script to package every module:
+Build every module (zips land in `dist/`):
 
 ```sh
 ./build_modules.sh
 ```
 
-Each module produces `dist/<module_id>.zip`. To build a single module:
+Build a single one:
 
 ```sh
 ./build_modules.sh modules/<module_id>
 ```
 
-## Development notes
+## Adding a new feature
 
-- **No apps yet.** These modules only toggle built-in feature flags. Do not expect full app UIs until the app-stage modules arrive.
-- **Feature discovery:** the `system/etc/featureset/` and device `build.prop` paths are where One UI 7 flags live on A15 firmware. Enable a flag, test on-device, then commit the module.
+Samsung One UI keeps most feature switches in `/system/etc/floating_feature.xml`
+as `<SEC_FLOATING_FEATURE_...>` entries. Edits are applied systemless via Magisk.
 
-### Working with floating_feature.xml flags
+1. Edit `features.tsv`. Each line, tab-separated:
 
-Samsung One UI keeps most feature switches in `/system/etc/floating_feature.xml` as
-`<SEC_FLOATING_FEATURE_...>` entries. This project overrides them systemless via Magisk.
+   ```
+   FEATURE  <feature-name>  <new-value>  [depends]  [apk-dest]  [perms-file]
+   ```
 
-The full stock copy is `modules/floating-feature-base/system/etc/floating_feature.xml`
-(paste the real stock file from firmware/archive over the placeholder, keeping all entries).
+   - `depends` → interlock (child aborts if parent module missing)
+   - `apk-dest` → writes an `.apk.expected` marker at the system path
+   - `perms-file` → copies a privapp-permissions XML into `system/etc/permissions/`
 
-To generate one module **per feature**, edit `features.tsv` (format documented in
-`features.tsv` header and `features.example.tsv`) then run:
+   See `features.example.tsv` for the format.
 
-```sh
-./generate_modules.py features.tsv
-```
+2. Generate the module(s) and build:
 
-Each line flips a single entry and may also carry, as extra columns:
-- `depends` → interlock (aborts install if the parent module is missing), and
-- an **APK destination** → writes an `.apk.expected` marker where you drop the base APK, and
-- a **permissions XML** → copied into `system/etc/permissions/`.
+   ```sh
+   ./generate_modules.py features.tsv
+   ./build_modules.sh
+   ```
 
-Build all modules with:
+The generator validates every feature name against the master
+`modules/floating-feature-base/system/etc/floating_feature.xml`, so a typo stops
+you before it can reach a device.
 
-```sh
-./build_modules.sh
-```
-- Keep modules **one feature each**. If two features must ship together, declare the dependency so Magisk handles the interlock automatically.
+## Known limitations
+
+- `package_name` / `version` in the APK inventory are **best-effort string scans**
+  (no `aapt` was available) — treat as unverified.
+- `PhotoEditor_Mid.apk` is **0 bytes / corrupt** in the archive.
+- The source mod targeted **One UI 6.1 (M23)**; the A15 is One UI 7. Some flags
+  (e.g. `DYN_RESOLUTION_CONTROL=WQHD`) may be invalid on the A15 panel — another
+  reason modules are one-feature-each and independently removable.
+- `vendor/build.prop` in the archive reports an Android 12 base (older) than
+  the system's Android 15 — flags were validated against the system partition.
 
 ## License
 
