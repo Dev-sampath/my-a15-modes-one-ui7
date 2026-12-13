@@ -1,2 +1,9 @@
 # Built module zips
 dist/
+
+# Transfer artifact / runbook (not part of the repo)
+a15-mods.bundle
+PUSH_INSTRUCTIONS.md
+
+# Solved-issue notes
+GITHUB_PUSH_ISSUE.md
